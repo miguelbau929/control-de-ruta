@@ -1,4 +1,4 @@
-const CACHE='ruta-offline-v21-abonos-semana-aplicados-deuda-anterior';;
+const CACHE='ruta-offline-v23-corte-abonos-historial';;
 const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
