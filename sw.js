@@ -1,4 +1,4 @@
-const CACHE='ruta-offline-v31-simple-header-finanzas';;
+const CACHE='ruta-offline-v32-ventas-y-cobranzas';;
 const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
