@@ -5,7 +5,7 @@
 
 /* Ajuste exclusivo de espacios en la pantalla Ruta; conserva tipografias, controles y demas secciones */
 body.route-screen{height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
-.route-screen>header{display:none!important}
+.route-screen>header{display:block!important;flex:0 0 auto;padding:2px 4px 4px;margin:0}.route-screen>header h1{font-size:28px;line-height:1.05;margin:0}.route-screen>header .muted{font-size:12px;line-height:1.2;margin-top:1px}
 .route-screen nav{min-height:34px;align-items:flex-start}
 .route-screen header{flex:0 0 auto;padding:0;margin:0}
 .route-screen nav{flex:0 0 auto;margin:0 0 2px}
@@ -29,7 +29,7 @@ body.route-screen{height:100dvh;overflow:hidden;display:flex;flex-direction:colu
 .route-screen #skip{display:block!important;flex:0 0 auto;width:100%;margin-top:3px;min-height:48px;padding:9px 12px;font-size:16px}
 @media(max-height:760px){.route-screen .panel{padding:5px 8px;margin:2px 0}.route-screen .panel p{margin:2px 0}.route-screen .panel h2{margin:1px 0 3px}.route-screen #historyBtn{min-height:40px;padding:7px 10px}.route-screen #prev,.route-screen #next{min-height:40px;padding:6px 10px}}
 
-</style></head><body><header><div class="muted">VENTAS Y COBRANZA</div><h1>RUTA</h1><div class="muted" id="save">Guardado en este teléfono</div></header><nav><button id="menuBtn">⋮</button><div class="menu" id="menu"><button data-tab="ruta">Ruta</button><button data-tab="clientes">Clientes / borrar clientes</button><button data-tab="corte">Corte / borrar historial</button><button data-tab="adeudos">Adeudos / borrar adeudos</button></div></nav><main id="app"></main>
+</style></head><body><header><h1>RUTA</h1><div class="muted">Finanzas y cobranzas</div></header><nav><button id="menuBtn">⋮</button><div class="menu" id="menu"><button data-tab="ruta">Ruta</button><button data-tab="clientes">Clientes / borrar clientes</button><button data-tab="corte">Corte / borrar historial</button><button data-tab="adeudos">Adeudos / borrar adeudos</button></div></nav><main id="app"></main>
 <script>
 const K='controlRutaNueva_v1',today=()=>{let d=new Date();return [d.getFullYear(),('0'+(d.getMonth()+1)).slice(-2),('0'+d.getDate()).slice(-2)].join('-')},$=s=>document.querySelector(s),N=x=>Math.max(0,Number(x)||0),KG=x=>String(Number(N(x).toFixed(2))),M=x=>'$'+N(x).toFixed(2),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),ab=x=>x.type==='Abono a adeudo',openingDebt=x=>x.type==='Adeudo pendiente',moneyExtra=x=>ab(x)||openingDebt(x),abs=xs=>(xs||[]).filter(ab).reduce((s,x)=>s+N(x.price),0),openingDebtAmount=xs=>(xs||[]).filter(openingDebt).reduce((s,x)=>s+N(x.price),0),exs=xs=>(xs||[]).filter(x=>!moneyExtra(x)).reduce((s,x)=>s+N(x.qty)*N(x.price),0),total=r=>N(r?.kg)*N(r?.price)+exs(r?.extras),rk=(d,id)=>d+'_'+id;
 let db;try{db=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!db||!Array.isArray(db.clients)||!db.records)db={clients:[],records:{},payments:[],date:today()};db.payments||=[];db.date||=today();db.records||={};db.cutBackups||={};let tab='ruta',idx=Math.max(0,Number(localStorage.getItem('rutaIndiceCliente')||0)),xs=[],statementFocusId=null;

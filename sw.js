@@ -1,4 +1,4 @@
-const CACHE='ruta-offline-v30-route-header-skip-kg-balance';;
+const CACHE='ruta-offline-v31-simple-header-finanzas';;
 const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
