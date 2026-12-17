@@ -1,4 +1,4 @@
-const CACHE='ruta-offline-v25-deuda-total-semanas-terminadas';;
+const CACHE='ruta-offline-v28-ruta-spacing-logo-moto';;
 const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
